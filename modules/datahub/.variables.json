@@ -7,11 +7,7 @@
       "zh-Hans": "DataHub 项目的名称。创建新项目时必需。",
       "en-US": "The name of the DataHub project. Required when creating a new project."
     },
-    "default": "",
-    "i18n_old": {
-      "zh-Hans": "DataHub 项目的名称。创建新项目或使用现有项目时必需。",
-      "en-US": "The name of the DataHub project. Required when creating a new project or using an existing one."
-    }
+    "default": ""
   },
   "project_comment": {
     "description": "A brief description or comment about the DataHub project.",
