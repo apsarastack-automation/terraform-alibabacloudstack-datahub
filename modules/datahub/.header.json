@@ -1,0 +1,14 @@
+{
+  "title": {
+    "zh-Hans": "阿里云Stack DataHub数据流管理模块",
+    "en-US": "Alibaba Cloud Stack DataHub Data Streaming Management Module"
+  },
+  "overview": {
+    "zh-Hans": "该Terraform模块用于统一管理阿里云Stack平台上的DataHub数据流服务，包括项目、Topic、订阅和Kafka消费组等资源。",
+    "en-US": "This Terraform module is used to uniformly manage DataHub data streaming services on Alibaba Cloud Stack, including resources such as projects, topics, subscriptions, and Kafka consumer groups."
+  },
+  "description": {
+    "zh-Hans": "本模块作为统一模块，直接创建和管理阿里云Stack DataHub数据流服务的云资源。\n\n其核心作用包括：\n- 条件化创建或复用已有DataHub项目（通过 create_project 和 project_name 控制）；\n- 按需创建和管理Topic（enable_topics + topics），支持BLOB和TUPLE两种数据类型；\n- 灵活管理订阅资源（enable_subscriptions + subscriptions），实现数据消费端配置；\n- 配置Kafka消费组（enable_kafka_groups + kafka_groups），支持分布式数据消费场景。\n\n整体设计遵循可复用、可组合、可扩展原则，适用于实时数据同步、流式数据处理、日志采集等场景下的统一数据基础设施交付。",
+    "en-US": "This module serves as a unified module that directly creates and manages cloud resources for Alibaba Cloud Stack's DataHub data streaming service.\n\nIts core responsibilities include:\n- Conditionally creating a new DataHub project or reusing an existing one, controlled by `create_project` and `project_name`;\n- Creating and managing topics on demand (`enable_topics` + `topics`), supporting both BLOB and TUPLE data types;\n- Flexibly managing subscription resources (`enable_subscriptions` + `subscriptions`) for data consumer configuration;\n- Configuring Kafka consumer groups (`enable_kafka_groups` + `kafka_groups`) to support distributed data consumption scenarios.\n\nThe overall design adheres to principles of reusability, composability, and extensibility, making it suitable for unified data infrastructure delivery in scenarios such as real-time data synchronization, stream processing, and log collection."
+  }
+}

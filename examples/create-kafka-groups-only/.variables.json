@@ -1,0 +1,45 @@
+{
+  "project_name": {
+    "description": "The name of the DataHub project (used when creating new project).",
+    "type": "string",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "DataHub 项目的名称（用于创建新项目时）。",
+      "en-US": "The name of the DataHub project (used when creating a new project)."
+    },
+    "default": "",
+    "i18n_old": {
+      "zh-Hans": "现有 DataHub 项目的名称。",
+      "en-US": "The name of an existing DataHub project."
+    }
+  },
+  "kafka_groups": {
+    "description": "Map of Kafka groups to create.",
+    "type": "map(object({\n    comment    = string\n    topic_list = list(string)\n  }))",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "要创建的 Kafka 消费组映射。",
+      "en-US": "Map of Kafka groups to create."
+    },
+    "default": "{\n    \"kafka_group1\" = {\n      comment    = \"Kafka consumer group for data processing\"\n      topic_list = [\"existing_topic\"]\n    }\n    \"kafka_group2\" = {\n      comment    = \"Another Kafka consumer group\"\n      topic_list = [\"existing_topic\"]\n    }\n  }"
+  },
+  "project_id": {
+    "description": "The ID of an existing DataHub project.",
+    "type": "string",
+    "optional": false,
+    "i18n": {
+      "zh-Hans": "现有DataHub项目的ID。",
+      "en-US": "The ID of an existing DataHub project."
+    }
+  },
+  "topics": {
+    "description": "Map of topics to create.",
+    "type": "map(object({\n    record_type            = optional(string, \"TUPLE\")\n    shard_count            = optional(number, 1)\n    life_cycle             = optional(number, 3)\n    comment                = optional(string, \"\")\n    expand_mode            = optional(bool, false)\n    enable_schema_registry = optional(bool, false)\n    record_schemas = optional(list(object({\n      name       = string\n      type       = string\n      allow_null = optional(bool, false)\n      comment    = optional(string, \"\")\n    })), [])\n  }))",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "主题映射图（用于创建）。",
+      "en-US": "Map of topics to create."
+    },
+    "default": "{}"
+  }
+}

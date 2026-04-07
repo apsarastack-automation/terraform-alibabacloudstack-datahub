@@ -1,0 +1,58 @@
+{
+  "project_name": {
+    "description": "The name of the DataHub project.",
+    "i18n": {
+      "zh-Hans": "DataHub 项目的名称。",
+      "en-US": "The name of the DataHub project."
+    }
+  },
+  "project_id": {
+    "description": "The ID of the DataHub project.",
+    "i18n": {
+      "zh-Hans": "DataHub 项目的 ID。",
+      "en-US": "The ID of the DataHub project."
+    }
+  },
+  "topic_ids": {
+    "description": "Map of created topic IDs.",
+    "i18n": {
+      "zh-Hans": "已创建的 Topic ID 映射表。",
+      "en-US": "Map of created topic IDs."
+    }
+  },
+  "topic_names": {
+    "description": "Map of created topic names.",
+    "i18n": {
+      "zh-Hans": "已创建的 Topic 名称映射表。",
+      "en-US": "Map of created topic names."
+    }
+  },
+  "subscription_ids": {
+    "description": "Map of created subscription IDs.",
+    "i18n": {
+      "zh-Hans": "已创建的订阅 ID 映射表。",
+      "en-US": "Map of created subscription IDs."
+    }
+  },
+  "subscription_sub_ids": {
+    "description": "Map of created subscription sub_ids.",
+    "i18n": {
+      "zh-Hans": "已创建的订阅 sub_id 映射表。",
+      "en-US": "Map of created subscription sub_ids."
+    }
+  },
+  "kafka_group_ids": {
+    "description": "Map of created Kafka group IDs.",
+    "i18n": {
+      "zh-Hans": "已创建的 Kafka 消费组 ID 映射表。",
+      "en-US": "Map of created Kafka group IDs."
+    }
+  },
+  "kafka_group_names": {
+    "description": "Map of created Kafka group names.",
+    "i18n": {
+      "zh-Hans": "已创建的 Kafka 消费组名称映射表。",
+      "en-US": "Map of created Kafka group names."
+    }
+  }
+}

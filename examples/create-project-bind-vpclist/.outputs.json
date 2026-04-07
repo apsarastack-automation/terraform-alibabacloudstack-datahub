@@ -1,0 +1,16 @@
+{
+  "project_name": {
+    "description": "The name of the DataHub project.",
+    "i18n": {
+      "zh-Hans": "DataHub 项目的名称。",
+      "en-US": "The name of the DataHub project."
+    }
+  },
+  "project_id": {
+    "description": "The ID of the DataHub project.",
+    "i18n": {
+      "zh-Hans": "DataHub 项目的 ID。",
+      "en-US": "The ID of the DataHub project."
+    }
+  }
+}

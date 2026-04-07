@@ -1,0 +1,42 @@
+{
+  "project_name": {
+    "description": "The name of the DataHub project.",
+    "type": "string",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "DataHub 项目的名称。",
+      "en-US": "The name of the DataHub project."
+    },
+    "default": "tf-datahub-project-only"
+  },
+  "project_comment": {
+    "description": "A brief description or comment about the DataHub project.",
+    "type": "string",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "DataHub 项目的简要描述。",
+      "en-US": "A brief description or comment about the DataHub project."
+    },
+    "default": "DataHub project created by Terraform"
+  },
+  "project_id": {
+    "description": "The ID of an existing DataHub project. If not set, a new project will be created.",
+    "type": "string",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "现有DataHub项目的ID。如果不设置，将创建一个新项目。",
+      "en-US": "The ID of an existing DataHub project. If not specified, a new project will be created."
+    },
+    "default": ""
+  },
+  "project_vpc_ids": {
+    "description": "A set of VPC IDs that are allowed to access this DataHub project.",
+    "type": "list(string)",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "一组允许访问此DataHub项目的VPC ID。",
+      "en-US": "A set of VPC IDs that are allowed to access this DataHub project."
+    },
+    "default": "[]"
+  }
+}

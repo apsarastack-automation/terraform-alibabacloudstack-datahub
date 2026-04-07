@@ -1,0 +1,14 @@
+{
+  "title": {
+    "zh-Hans": "仅创建 DataHub 项目示例",
+    "en-US": "Create DataHub Project Only Example"
+  },
+  "overview": {
+    "zh-Hans": "该 Terraform 配置仅创建一个 DataHub 项目，不包含 Topic、订阅等其他资源。",
+    "en-US": "This Terraform configuration only creates a DataHub project without topics, subscriptions, or other resources."
+  },
+  "description": {
+    "zh-Hans": "该配置用于快速创建一个 DataHub 项目作为资源容器，适用于后续手动或通过其他方式配置 Topic 和订阅的场景。",
+    "en-US": "This configuration is used to quickly create a DataHub project as a resource container, suitable for scenarios where topics and subscriptions will be configured manually or through other means later."
+  }
+}

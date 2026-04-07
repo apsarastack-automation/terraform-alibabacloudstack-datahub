@@ -1,0 +1,14 @@
+{
+  "title": {
+    "zh-Hans": "在现有项目中创建 Kafka 消费组示例",
+    "en-US": "Create Kafka Groups in Existing Project Example"
+  },
+  "overview": {
+    "zh-Hans": "该 Terraform 配置演示如何在已有的 DataHub 项目中创建 Kafka 消费组。",
+    "en-US": "This Terraform configuration demonstrates how to create Kafka consumer groups in an existing DataHub project."
+  },
+  "description": {
+    "zh-Hans": "该配置用于在已存在的 DataHub 项目中创建新的 Kafka 消费组，适用于需要使用 Kafka 协议消费数据的场景。",
+    "en-US": "This configuration is used to create new Kafka consumer groups in an existing DataHub project, suitable for scenarios where data needs to be consumed using the Kafka protocol."
+  }
+}

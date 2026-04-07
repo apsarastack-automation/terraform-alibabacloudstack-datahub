@@ -1,0 +1,52 @@
+{
+  "project_name": {
+    "description": "The name of the DataHub project.",
+    "type": "string",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "DataHub 项目的名称。",
+      "en-US": "The name of the DataHub project."
+    },
+    "default": "tf-datahub-topics-subscriptions"
+  },
+  "project_comment": {
+    "description": "A brief description of the DataHub project.",
+    "type": "string",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "DataHub 项目的简要描述。",
+      "en-US": "A brief description of the DataHub project."
+    },
+    "default": "DataHub project with topics and subscriptions"
+  },
+  "topics": {
+    "description": "Map of topics to create.",
+    "type": "map(object({\n    record_type            = optional(string, \"TUPLE\")\n    shard_count            = optional(number, 1)\n    life_cycle             = optional(number, 3)\n    comment                = optional(string, \"\")\n    expand_mode            = optional(bool, false)\n    enable_schema_registry = optional(bool, false)\n    record_schemas = optional(list(object({\n      name       = string\n      type       = string\n      allow_null = optional(bool, false)\n      comment    = optional(string, \"\")\n    })), [])\n  }))",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "要创建的 Topic 映射。",
+      "en-US": "Map of topics to create."
+    },
+    "default": "{\n    \"data_topic\" = {\n      record_type = \"BLOB\"\n      shard_count = 3\n      life_cycle  = 7\n      comment     = \"Data topic for streaming\"\n    }\n  }"
+  },
+  "subscriptions": {
+    "description": "Map of subscriptions to create.",
+    "type": "map(object({\n    topic_name       = string\n    application_name = string\n    comment          = optional(string, \"\")\n  }))",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "要创建的订阅映射。",
+      "en-US": "Map of subscriptions to create."
+    },
+    "default": "{\n    \"data_sub\" = {\n      topic_name       = \"data_topic\"\n      application_name = \"data_consumer\"\n      comment          = \"Subscription for data topic\"\n    }\n  }"
+  },
+  "project_id": {
+    "description": "The ID of an existing DataHub project. If not set, a new project will be created.",
+    "type": "string",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "现有DataHub项目的ID。如果不设置，将创建一个新项目。",
+      "en-US": "The ID of an existing DataHub project. If not specified, a new project will be created."
+    },
+    "default": ""
+  }
+}

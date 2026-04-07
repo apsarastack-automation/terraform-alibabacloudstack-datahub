@@ -1,0 +1,14 @@
+{
+  "title": {
+    "zh-Hans": "部署 DataHub 数据流项目完整示例",
+    "en-US": "Deploy DataHub Data Streaming Project Complete Example"
+  },
+  "overview": {
+    "zh-Hans": "该 Terraform 配置通过调用本地 modules/datahub 模块，创建完整的 DataHub 数据流项目，包括项目、Topic、订阅和 Kafka 消费组。",
+    "en-US": "This Terraform configuration creates a complete DataHub data streaming project by invoking the local modules/datahub module, including project, topics, subscriptions, and Kafka consumer groups."
+  },
+  "description": {
+    "zh-Hans": "该配置旨在自动化部署一套完整的 DataHub 数据流基础设施，适用于实时数据同步、流式数据处理等场景。配置包括：\n- 创建 DataHub 项目作为资源容器；\n- 创建 BLOB 类型 Topic 用于二进制数据传输；\n- 创建 TUPLE 类型 Topic 用于结构化数据传输；\n- 创建订阅用于数据消费；\n- 创建 Kafka 消费组用于分布式数据消费。",
+    "en-US": "This configuration is designed to automate the deployment of a complete DataHub data streaming infrastructure, suitable for scenarios such as real-time data synchronization and stream processing. The configuration includes:\n- Creating a DataHub project as a resource container;\n- Creating a BLOB type topic for binary data transmission;\n- Creating a TUPLE type topic for structured data transmission;\n- Creating subscriptions for data consumption;\n- Creating Kafka consumer groups for distributed data consumption."
+  }
+}

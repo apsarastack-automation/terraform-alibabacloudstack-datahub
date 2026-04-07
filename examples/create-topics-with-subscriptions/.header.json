@@ -1,0 +1,14 @@
+{
+  "title": {
+    "zh-Hans": "创建 Topic 和订阅示例",
+    "en-US": "Create Topics with Subscriptions Example"
+  },
+  "overview": {
+    "zh-Hans": "该 Terraform 配置演示如何创建 DataHub 项目、Topic 和订阅的组合。",
+    "en-US": "This Terraform configuration demonstrates how to create a combination of DataHub project, topics, and subscriptions."
+  },
+  "description": {
+    "zh-Hans": "该配置用于创建 DataHub 项目，并在其中创建 Topic 和对应的订阅，适用于需要同时配置数据流通道和消费端的场景。",
+    "en-US": "This configuration is used to create a DataHub project and create topics and corresponding subscriptions within it, suitable for scenarios where both data streaming channels and consumers need to be configured simultaneously."
+  }
+}

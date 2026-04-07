@@ -1,0 +1,106 @@
+{
+  "project_name": {
+    "description": "The name of the DataHub project. Required when creating a new project.",
+    "type": "string",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "DataHub 项目的名称。创建新项目时必需。",
+      "en-US": "The name of the DataHub project. Required when creating a new project."
+    },
+    "default": "",
+    "i18n_old": {
+      "zh-Hans": "DataHub 项目的名称。创建新项目或使用现有项目时必需。",
+      "en-US": "The name of the DataHub project. Required when creating a new project or using an existing one."
+    }
+  },
+  "project_comment": {
+    "description": "A brief description or comment about the DataHub project.",
+    "type": "string",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "DataHub 项目的简要描述或注释。",
+      "en-US": "A brief description or comment about the DataHub project."
+    },
+    "default": ""
+  },
+  "project_vpc_ids": {
+    "description": "A set of VPC IDs that are allowed to access this DataHub project.",
+    "type": "list(string)",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "允许访问此 DataHub 项目的 VPC ID 集合。",
+      "en-US": "A set of VPC IDs that are allowed to access this DataHub project."
+    },
+    "default": "[]"
+  },
+  "enable_topics": {
+    "description": "Whether to enable topic management.",
+    "type": "bool",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "是否启用 Topic 管理。",
+      "en-US": "Whether to enable topic management."
+    },
+    "default": "false"
+  },
+  "topics": {
+    "description": "Map of topics to create.",
+    "type": "map(object({\n    record_type            = optional(string, \"TUPLE\")\n    shard_count            = optional(number, 1)\n    life_cycle             = optional(number, 3)\n    comment                = optional(string, \"\")\n    expand_mode            = optional(bool, false)\n    enable_schema_registry = optional(bool, false)\n    record_schemas = optional(list(object({\n      name       = string\n      type       = string\n      allow_null = optional(bool, false)\n      comment    = optional(string, \"\")\n    })), [])\n  }))",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "要创建的 Topic 映射。",
+      "en-US": "Map of topics to create."
+    },
+    "default": "{}"
+  },
+  "enable_subscriptions": {
+    "description": "Whether to enable subscription management.",
+    "type": "bool",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "是否启用订阅管理。",
+      "en-US": "Whether to enable subscription management."
+    },
+    "default": "false"
+  },
+  "subscriptions": {
+    "description": "Map of subscriptions to create.",
+    "type": "map(object({\n    topic_name       = string\n    application_name = string\n    comment          = optional(string, \"\")\n  }))",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "要创建的订阅映射。",
+      "en-US": "Map of subscriptions to create."
+    },
+    "default": "{}"
+  },
+  "enable_kafka_groups": {
+    "description": "Whether to enable Kafka group management.",
+    "type": "bool",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "是否启用 Kafka 消费组管理。",
+      "en-US": "Whether to enable Kafka group management."
+    },
+    "default": "false"
+  },
+  "kafka_groups": {
+    "description": "Map of Kafka groups to create.",
+    "type": "map(object({\n    comment    = string\n    topic_list = list(string)\n  }))",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "要创建的 Kafka 消费组映射。",
+      "en-US": "Map of Kafka groups to create."
+    },
+    "default": "{}"
+  },
+  "project_id": {
+    "description": "The ID of an existing DataHub project. If not set, a new project will be created.",
+    "type": "string",
+    "optional": true,
+    "i18n": {
+      "zh-Hans": "现有DataHub项目的ID。如果不设置，将创建一个新项目。",
+      "en-US": "The ID of an existing DataHub project. If not specified, a new project will be created."
+    },
+    "default": ""
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "project_name": {
+    "description": "The name of the DataHub project.",
+    "i18n": {
+      "zh-Hans": "DataHub 项目的名称。",
+      "en-US": "The name of the DataHub project."
+    }
+  },
+  "topic_ids": {
+    "description": "Map of created topic IDs.",
+    "i18n": {
+      "zh-Hans": "已创建的 Topic ID 映射表。",
+      "en-US": "Map of created topic IDs."
+    }
+  },
+  "topic_names": {
+    "description": "Map of created topic names.",
+    "i18n": {
+      "zh-Hans": "已创建的 Topic 名称映射表。",
+      "en-US": "Map of created topic names."
+    }
+  }
+}
