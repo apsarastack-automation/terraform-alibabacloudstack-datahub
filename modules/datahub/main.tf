@@ -9,7 +9,7 @@ data "alibabacloudstack_datahub_projects" "default" {
 # Check if project exists based on data source result
 locals {
   create_project = length(data.alibabacloudstack_datahub_projects.default.projects) > 0 ? 0 : 1
-  project_name   = local.create_project == 0 ? data.alibabacloudstack_datahub_projects.default.projects[0].name : alibabacloudstack_datahub_project.default[0].name
+  project_name   = try(data.alibabacloudstack_datahub_projects.default.projects[0].name, var.project_name)
 }
 
 # DataHub Project

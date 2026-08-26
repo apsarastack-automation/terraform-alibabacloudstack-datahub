@@ -6,7 +6,7 @@ variable "project_id" {
 variable "project_name" {
   description = "The name of the DataHub project (used when creating new project)."
   type        = string
-  default     = ""
+  default     = "tfdatahubcomplete"
 }
 
 variable "topics" {
