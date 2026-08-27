@@ -17,7 +17,7 @@
       "zh-Hans": "DataHub 项目的名称。",
       "en-US": "The name of the DataHub project."
     },
-    "default": "tfdatahubcomplete"
+    "default": ""
   },
   "project_comment": {
     "description": "A brief description or comment about the DataHub project.",

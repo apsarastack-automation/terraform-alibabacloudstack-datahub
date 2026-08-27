@@ -137,7 +137,7 @@ module "datahub" {
 |------|------|------|--------|------|
 | `create_project` | 是否创建新项目（**已弃用，仅保留兼容性；实际由 `project_id` 是否命中决定**）。请优先使用 `project_id` 或 `project_name` 控制项目生命周期。 | `bool` | `true` | 否 |
 | `project_id` | **现有 DataHub 项目的名称（即 ID）**。若填写且匹配成功，则复用该项目；否则尝试用 `project_name` 创建新项目。⚠️ 注意：此为名称匹配，非唯一 ID 查询。 | `string` | `""` | 否 |
-| `project_name` | 新 DataHub 项目的名称。当 `project_id` 未命中时生效，为创建新项目的必需字段。 | `string` | `"tf-datahub-complete"` | 否（当 `project_id` 未命中时必需） |
+| `project_name` | 新 DataHub 项目的名称。当 `project_id` 未命中时生效，为创建新项目的必需字段。 | `string` | `"tfdatahubcomplete"` | 否（当 `project_id` 未命中时必需） |
 | `project_comment` | DataHub 项目的简要描述或备注。 | `string` | `"DataHub project created by Terraform"` | 否 |
 | `project_vpc_ids` | 允许访问该项目的 VPC ID 列表（网络白名单）。空列表表示不限制（默认开放）。 | `list(string)` | `[]` | 否 |
 | `enable_topics` | 是否启用 Topic 创建与管理。设为 `false` 时，`topics` 变量将被忽略。 | `bool` | `true` | 否 |
