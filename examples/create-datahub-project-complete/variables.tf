@@ -13,7 +13,7 @@ variable "project_id" {
 variable "project_name" {
   description = "The name of the DataHub project."
   type        = string
-  default     = ""
+  default     = "tf-datahub-complete"
 }
 
 variable "project_comment" {
