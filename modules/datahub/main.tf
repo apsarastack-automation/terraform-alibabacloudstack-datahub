@@ -1,15 +1,9 @@
 # --- DataHub Module ---
 # This module manages DataHub project, topics, subscriptions, and Kafka groups.
 
-# Data source to query default DataHub projects by name
-data "alibabacloudstack_datahub_projects" "default" {
-  name_regex = coalesce(var.project_id, "fake-id")
-}
-
-# Check if project exists based on data source result
 locals {
-  create_project = length(data.alibabacloudstack_datahub_projects.default.projects) > 0 ? 0 : 1
-  project_name   = try(data.alibabacloudstack_datahub_projects.default.projects[0].name, var.project_name)
+  create_project = var.project_id == "" ? 1 : 0
+  project_name   = var.project_name != "" ? var.project_name : try(alibabacloudstack_datahub_project.default[0].name, "")
 }
 
 # DataHub Project
