@@ -18,7 +18,6 @@
 module "datahub" {
   source = "<module-path>"
 
-  create_project  = true
   project_name    = "my-datahub-project"
   project_comment = "数据流处理 DataHub 项目"
 }
@@ -30,7 +29,6 @@ module "datahub" {
 module "datahub" {
   source = "<module-path>"
 
-  create_project  = true
   project_name    = "my-datahub-project"
   project_comment = "数据流处理 DataHub 项目"
   project_vpc_ids = ["vpc-xxxxxxxx"]
@@ -86,12 +84,12 @@ module "datahub" {
 
 ### 使用现有 DataHub 项目
 
-``hcl
+```hcl
 module "datahub" {
   source = "<模块路径>"
 
-  create_project = false
-  project_name   = "existing-datahub-project"
+  project_id   = "existing-datahub-project"
+  project_name = "existing-datahub-project"
 
   enable_topics = true
   topics = {
@@ -125,8 +123,8 @@ module "datahub" {
 
 | 名称 | 描述 | 类型 | 默认值 | 必需 |
 |------|------|------|--------|------|
-| `create_project` | 是否创建新的 DataHub 项目 | `bool` | `true` | 否 |
-| `project_name` | DataHub 项目的名称 | `string` | `""` | 否 |
+| `project_id` | 现有 DataHub 项目的 ID（名称）。若提供，模块将复用现有项目而非创建新项目 | `string` | `""` | 否 |
+| `project_name` | DataHub 项目的名称。创建新项目时（`project_id` 为空）为必填 | `string` | `""` | 否 |
 | `project_comment` | DataHub 项目的简要描述 | `string` | `""` | 否 |
 | `project_vpc_ids` | 允许访问项目的 VPC ID 列表 | `list(string)` | `[]` | 否 |
 | `enable_topics` | 是否启用 Topic 管理 | `bool` | `false` | 否 |
@@ -141,10 +139,7 @@ module "datahub" {
 | 名称 | 描述 |
 |------|------|
 | `project_name` | DataHub 项目的名称 |
-| `project_id` | DataHub 项目的 ID |
-| `project_create_time` | DataHub 项目的创建时间 |
-| `project_exists` | DataHub 项目是否已存在 |
-| `project_created` | 是否创建了新的 DataHub 项目 |
+| `project_id` | DataHub 项目的 ID（与 `project_name` 相同） |
 | `topic_ids` | 已创建的 Topic ID 映射表 |
 | `topic_names` | 已创建的 Topic 名称映射表 |
 | `subscription_ids` | 已创建的订阅 ID 映射表 |
@@ -168,10 +163,9 @@ module "datahub" {
 
 ## 注意事项
 
-- 模块使用 `alibabacloudstack_datahub_projects` 数据源按名称查询现有项目。
-- 如果 `create_project` 为 `true` 且项目不存在，将创建新项目。
-- 如果 `create_project` 为 `true` 但项目已存在，将使用现有项目。
-- 如果 `create_project` 为 `false`，模块将使用 `project_name` 指定的现有项目。
+- 若 `project_id` 为空，模块将使用 `project_name` 创建新项目。
+- 若 `project_id` 已提供，模块将跳过项目创建，直接使用现有项目。
+- 复用现有项目时，应同时提供 `project_id` 和 `project_name`（后者作为下游资源的核心标识字段）。
 - Topic、订阅和 Kafka 消费组的管理可以独立于项目创建进行。
 - 创建新项目时 `project_name` 参数是必需的。
 - 项目名称在项目中必须是唯一的。

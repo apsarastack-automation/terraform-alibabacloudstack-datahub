@@ -5,13 +5,13 @@ This module enables unified management of **DataHub projects, topics, subscripti
 
 ## Features
 
-- ✅ **Intelligent Project Management**: Automatically detects whether a DataHub project with the same name already exists; reuses it if found, otherwise creates a new one.  
+- ✅ **Variable-Driven Project Management**: Project creation vs. reuse is explicitly controlled by input variables — no hidden data-source side effects. If `project_id` is provided, the existing project is reused; if empty, a new project is created using `project_name`.  
 - ✅ **End-to-End Topic Lifecycle Management**: Supports both `TUPLE` and `BLOB` topic types; configurable shard count, lifecycle duration, schema registration, and structured fields (`record_schemas`).  
 - ✅ **Subscription Management**: Creates application-level subscriptions for topics, supporting custom `application_name` and descriptive comments.  
 - ✅ **Kafka Consumer Group (Kafka Group) Management**: Creates Kafka consumer groups and binds them to specified topic lists—ideal for Kafka protocol integration scenarios.  
 - ✅ **On-Demand Enablement**: All sub-resources (topics / subscriptions / Kafka groups) are independently controlled via boolean flags, preventing unnecessary or redundant resource creation.  
 
-> ⚠️ **Note**: This module **does not support** using an existing project ID (e.g., `project_id`) as a unique identifier to directly create or reuse a project. Projects are identified via `name_regex`-based queries; therefore, **project names must be globally unique**. To precisely match an existing project, ensure the value of the `project_id` variable exactly matches the project’s *actual name* (since a DataHub project’s ID *is* its name).
+> ⚠️ **Note**: In DataHub, a project's ID is its name. When reusing an existing project, provide both `project_id` (to skip creation) and `project_name` (used as the core identifier for downstream resources such as topics, subscriptions, and Kafka groups).
 
 ## Usage
 
@@ -21,10 +21,11 @@ This module enables unified management of **DataHub projects, topics, subscripti
 module "datahub" {
   source = "<Module Path>"
 
-  # Reuse an existing project (recommended: provide either project_id or project_name)
-  project_id = "my-existing-project"  # If the project name is known, specify it here to reuse
+  # Reuse an existing project (provide both project_id and project_name)
+  project_id   = "my-existing-project"  # Skips project creation when non-empty
+  project_name = "my-existing-project"  # Used as the core identifier for downstream resources
 
-  # Or create a new project (triggered only if project_id does not match any existing project)
+  # Or create a new project (leave project_id empty)
   # project_name    = "new-datahub-project"
   # project_comment = "For real-time log processing"
 }
@@ -36,7 +37,7 @@ module "datahub" {
 module "datahub" {
   source = "<Module Path>"
 
-  # Project configuration (auto-detects: reuses if exists, creates if not)
+  # Project configuration (creates new project because project_id is empty)
   project_name    = "prod-datahub"
   project_comment = "Production data streaming hub"
   project_vpc_ids = ["vpc-abc123", "vpc-def456"]  # List of VPC IDs allowed to access this project
@@ -104,8 +105,9 @@ module "datahub" {
 module "datahub" {
   source = "<Module Path>"
 
-  # Must specify project_id or project_name referencing an existing project
-  project_id = "existing-project-name"
+  # Must specify both project_id and project_name for an existing project
+  project_id   = "existing-project-name"  # Skips creation
+  project_name = "existing-project-name"  # Core identifier for downstream resources
 
   # Create only Topics (other resources disabled)
   enable_topics = true
@@ -147,8 +149,8 @@ module "datahub" {
 
 | Name                   | Description                                                                                                                                                                                                                                                                     | Type                                                                                                                                                                                                                                                                                                                                                                                                                       | Default | Required? |
 |------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|-----------|
-| `project_id`           | The **name** (i.e., ID) of the DataHub project. Used to query and reuse an existing project. If provided and matched successfully, project creation is skipped; if empty or unmatched, a new project is created using `project_name`.                                                                                              | `string`                                                                                                                                                                                                                                                                                                                                                                                                                   | `""`    | No        |
-| `project_name`         | Name for a new DataHub project. Takes effect only when `project_id` fails to match an existing project—and is then required.                                                                                                                                                                                                              | `string`                                                                                                                                                                                                                                                                                                                                                                                                                   | `""`    | No (required only if `project_id` doesn’t match) |
+| `project_id`           | The **name** (i.e., ID) of an existing DataHub project. If provided (non-empty), project creation is skipped and the existing project is reused. If empty, a new project is created using `project_name`.                                                                                              | `string`                                                                                                                                                                                                                                                                                                                                                                                                                   | `""`    | No        |
+| `project_name`         | Name for the DataHub project. Required when creating a new project (`project_id` is empty). Also required when reusing an existing project, as it serves as the core identifier for downstream resources (topics, subscriptions, Kafka groups).                                                                                                                                                                                                              | `string`                                                                                                                                                                                                                                                                                                                                                                                                                   | `""`    | No        |
 | `project_comment`      | Brief description of the DataHub project.                                                                                                                                                                                                                                                                                                 | `string`                                                                                                                                                                                                                                                                                                                                                                                                                   | `""`    | No        |
 | `project_vpc_ids`      | List of VPC IDs (whitelist) permitted to access this project.                                                                                                                                                                                                                                                                             | `list(string)`                                                                                                                                                                                                                                                                                                                                                                                                             | `[]`    | No        |
 | `enable_topics`        | Whether to enable topic creation and management.                                                                                                                                                                                                                                                                                          | `bool`                                                                                                                                                                                                                                                                                                                                                                                                                     | `false` | No        |
@@ -159,8 +161,8 @@ module "datahub" {
 | `kafka_groups`         | Map of Kafka group configurations. Keys are group names; values are objects containing `comment` and `topic_list`.                                                                                                                                                                                                                                                                                | `map(object({ comment = string, topic_list = list(string) }))`                                                                                                                                                                                                                                                                                                                                                             | `{}`    | No        |
 
 > 💡 **Key Logic Notes**:  
-> - `project_id` serves as a **query key**, *not* a resource ID. The module uses the `data.alibabacloudstack_datahub_projects` data source with `name_regex` to search for projects. Therefore, always supply the project’s **name** (since DataHub project ID = name).  
-> - If `project_id` successfully matches an existing project, `project_name` is ignored. If no match is found, `project_name` is used to create a new project.  
+> - `project_id` controls whether to create or reuse a project: if non-empty, creation is skipped; if empty, a new project is created using `project_name`.  
+> - `project_name` is always required: it is used as the core identifier for all downstream resources (topics, subscriptions, Kafka groups).  
 > - For `TUPLE`-type topics, `record_schemas` is **mandatory** (no default is provided in the module—you must declare it explicitly).
 
 ### Output Variables
@@ -185,8 +187,8 @@ For more usage scenarios, see the [`examples/`](./examples) directory:
 
 ## Important Notes
 
-- 🔍 **Project Identification Mechanism**: The module uses the `data.alibabacloudstack_datahub_projects` data source to query projects. It **does not support exact matching by actual project ID (non-name)**. Always populate `project_id` with the project’s **name**.  
-- 🚫 **No `create_project` Variable**: The legacy `create_project` toggle has been removed. Project creation vs. reuse is now fully determined automatically based on whether `project_id` matches an existing project—aligning better with declarative design principles.  
+- 🔍 **Project Creation Control**: Project creation vs. reuse is explicitly driven by variables. Set `project_id` to a non-empty value to reuse an existing project; leave it empty to create a new one. This design eliminates side effects from data sources and ensures idempotent applies.  
+- 🚫 **No `create_project` Variable**: The legacy `create_project` toggle has been removed. Project creation is now fully determined by whether `project_id` is empty or non-empty.  
 - 📜 **Strict Topic Schema Requirement**: For `TUPLE`-type topics, `record_schemas` **must be explicitly defined**, or Terraform validation will fail. `BLOB`-type topics do not require this field.  
 - ⏳ **Dependency Relationships**:  
   - `alibabacloudstack_datahub_subscription` depends on `alibabacloudstack_datahub_topic` (`depends_on` is declared).  

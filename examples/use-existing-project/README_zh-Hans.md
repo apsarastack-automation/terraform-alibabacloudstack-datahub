@@ -4,7 +4,7 @@
 
 ## 功能特性
 
-- ✅ **智能项目识别与复用**：自动通过项目名称查询现有 DataHub 项目；若存在则直接复用，否则按需创建新项目  
+- ✅ **显式项目复用或创建**：通过变量控制创建或复用。传入 `project_id` 复用现有项目，留空则创建新项目。  
 - ✅ **Topic 批量声明式管理**：支持为项目批量创建多个 Topic，可灵活配置类型（`TUPLE`/`BLOB`）、分片数、生命周期、注释及 Schema 注册  
 - ✅ **结构化 Schema 支持（仅 `TUPLE`）**：为 `TUPLE` 类型 Topic 提供字段级定义能力（`record_schemas`），支持字段名、类型、是否允许空值及注释  
 - ✅ **开箱即用的默认配置**：内置合理默认值（如 `record_type = "TUPLE"`、`shard_count = 1`、`life_cycle = 3`），降低初始使用门槛  
@@ -22,8 +22,10 @@ module "datahub" {
   # 必填：指定要复用的现有项目名称（DataHub 中项目 ID 即其名称）
   project_id = "my-existing-project"
 
+  # 必填：必须同时提供 project_name（作为下游资源的核心标识字段）
+  project_name = "my-existing-project"
+
   # 可选：以下参数将被忽略（因项目已存在）
-  # project_name = "..."
   # project_comment = "..."
 
   # 启用 Topic 创建（必须设为 true）
@@ -67,7 +69,7 @@ module "datahub" {
 module "datahub" {
   source = "../../modules/datahub"
 
-  # 必填：新项目的名称（当 project_id 未命中时生效）
+  # 必填：新项目的名称（创建模式：project_id 留空）
   project_name = "new-datahub-project"
 
   # 可选：项目描述
@@ -101,13 +103,13 @@ module "datahub" {
 
 | 名称 | 描述 | 类型 | 默认值 | 必需 |
 |------|------|------|--------|------|
-| `project_id` | **现有 DataHub 项目的名称**（即项目 ID）。模块通过此名称查询项目是否存在；若匹配成功，则复用该项目；若为空或未匹配，则尝试用 `project_name` 创建新项目。 | `string` | `""` | 是（复用场景）或否（新建场景） |
-| `project_name` | **新 DataHub 项目的名称**。仅在 `project_id` 未命中现有项目时生效，此时为必填项。 | `string` | `""` | 否（复用场景）或是（新建场景） |
+| `project_id` | **现有 DataHub 项目的名称**（即项目 ID）。若提供（非空），模块将跳过项目创建并复用现有项目；若为空，则使用 `project_name` 创建新项目。 | `string` | `""` | 否 |
+| `project_name` | **DataHub 项目的名称**。所有场景均必填：创建新项目时（`project_id` 为空）作为新项目名称；复用现有项目时作为下游资源（Topic、订阅、Kafka 消费组）的核心标识字段。 | `string` | `""` | 是 |
 | `topics` | Topic 配置映射，键为 Topic 名称，值为包含以下属性的对象：<br>- `record_type`（可选，默认 `"TUPLE"`）<br>- `shard_count`（可选，默认 `1`）<br>- `life_cycle`（可选，默认 `3`）<br>- `comment`（可选，默认 `""`）<br>- `expand_mode`（可选，默认 `false`）<br>- `enable_schema_registry`（可选，默认 `false`）<br>- `record_schemas`（可选，默认 `[]`；**`TUPLE` 类型 Topic 必须显式定义此项**） | `map(object({ record_type = optional(string, "TUPLE"), shard_count = optional(number, 1), life_cycle = optional(number, 3), comment = optional(string, ""), expand_mode = optional(bool, false), enable_schema_registry = optional(bool, false), record_schemas = optional(list(object({ name = string, type = string, allow_null = optional(bool, false), comment = optional(string, "") })), []) }))` | `{ "new_topic": { "record_type": "BLOB", "shard_count": 3, "life_cycle": 7, "comment": "New topic in existing project" } }` | 否 |
 
 > 💡 **关键逻辑说明**：  
-> - `project_id` 是**查询键**（非资源 ID），模块通过 `data.alibabacloudstack_datahub_projects` 按 `name_regex` 查询；因此请确保其值为项目**名称**（DataHub 中项目 ID = 名称）。  
-> - 若 `project_id` 查询到项目，则 `project_name` 将被忽略；若未查到，则用 `project_name` 创建新项目。  
+> - `project_id` 控制创建或复用项目：非空时跳过创建；为空时使用 `project_name` 创建新项目。  
+> - `project_name` 始终必填：作为所有下游资源（Topic、订阅、Kafka 消费组）的核心标识字段。  
 > - 对于 `TUPLE` 类型 Topic，`record_schemas` 为必需字段（模块内未设默认值，需显式声明）。
 
 ### 输出变量
@@ -126,7 +128,7 @@ module "datahub" {
 
 ## 注意事项
 
-- 🔍 **项目识别机制**：模块通过 `data.alibabacloudstack_datahub_projects` 数据源查询项目，**不支持通过真实项目 ID（非名称）精确匹配**。务必使用项目**名称**填充 `project_id`。
+- 🔍 **项目创建控制**：通过变量显式控制创建或复用。`project_id` 设为非空值以复用现有项目；留空则创建新项目。此设计消除了数据源的副作用，确保 Apply 幂等。
 - 📜 **Topic Schema 强约束**：`TUPLE` 类型 Topic 必须显式定义 `record_schemas`，否则 Terraform 校验失败；`BLOB` 类型无需此字段。
 - 🚫 **无高级功能封装**：本主模块**明确禁用** Subscription 和 Kafka Group 功能，相关变量（如 `enable_subscriptions`, `subscriptions`, `enable_kafka_groups`, `kafka_groups`）在主 Module 层不可见、不可配置。
 - ⏳ **依赖关系**：本主模块内部已正确声明 `alibabacloudstack_datahub_topic` 对 `alibabacloudstack_datahub_project` 的依赖（通过 `local.project_name` 间接实现），用户无需额外处理。

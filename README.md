@@ -18,7 +18,6 @@ This module is designed to create and manage **DataHub projects**, **topics**, *
 module "datahub" {
   source = "<module-path>"
 
-  create_project  = true
   project_name    = "my-datahub-project"
   project_comment = "DataHub project for data streaming"
 }
@@ -30,7 +29,6 @@ module "datahub" {
 module "datahub" {
   source = "<module-path>"
 
-  create_project  = true
   project_name    = "my-datahub-project"
   project_comment = "DataHub project for data streaming"
   project_vpc_ids = ["vpc-xxxxxxxx"]
@@ -90,8 +88,8 @@ module "datahub" {
 module "datahub" {
   source = "<module-path>"
 
-  create_project = false
-  project_name   = "existing-datahub-project"
+  project_id   = "existing-datahub-project"
+  project_name = "existing-datahub-project"
 
   enable_topics = true
   topics = {
@@ -125,8 +123,8 @@ module "datahub" {
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|----------|
-| `create_project` | Whether to create a new DataHub project | `bool` | `true` | No |
-| `project_name` | The name of the DataHub project | `string` | `""` | No |
+| `project_id` | The ID (name) of an existing DataHub project. If provided, the module will reuse the existing project instead of creating a new one | `string` | `""` | No |
+| `project_name` | The name of the DataHub project. Required when creating a new project (when `project_id` is empty) | `string` | `""` | No |
 | `project_comment` | A brief description of the DataHub project | `string` | `""` | No |
 | `project_vpc_ids` | VPC IDs allowed to access the project | `list(string)` | `[]` | No |
 | `enable_topics` | Whether to enable topic management | `bool` | `false` | No |
@@ -141,10 +139,7 @@ module "datahub" {
 | Name | Description |
 |------|-------------|
 | `project_name` | The name of the DataHub project |
-| `project_id` | The ID of the DataHub project |
-| `project_create_time` | The creation time of the DataHub project |
-| `project_exists` | Whether the DataHub project already exists |
-| `project_created` | Whether a new DataHub project was created |
+| `project_id` | The ID of the DataHub project (same as `project_name`) |
 | `topic_ids` | Map of created topic IDs |
 | `topic_names` | Map of created topic names |
 | `subscription_ids` | Map of created subscription IDs |
@@ -168,10 +163,9 @@ For more usage scenarios, see the [`examples/`](./examples) directory:
 
 ## Notes
 
-- The module uses `alibabacloudstack_datahub_projects` data source to query existing projects by name.
-- If `create_project` is `true` and the project does not exist, a new project will be created.
-- If `create_project` is `true` but the project already exists, the existing project will be used.
-- If `create_project` is `false`, the module will use the existing project specified by `project_name`.
+- If `project_id` is empty, the module will create a new project using `project_name`.
+- If `project_id` is provided, the module will skip project creation and use the existing project.
+- When reusing an existing project, both `project_id` and `project_name` should be provided (`project_name` is used as the core identifier for downstream resources).
 - Topics, subscriptions, and Kafka groups can be managed independently of project creation.
 - The `project_name` parameter is required when creating a new project.
 - Topic names must be unique within a project.
