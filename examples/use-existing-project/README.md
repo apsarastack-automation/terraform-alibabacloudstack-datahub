@@ -1,4 +1,3 @@
-=====  
 # Alibaba Cloud DataHub Terraform Main Module (Project and Topic Management)
 
 This module is designed to **reuse or create DataHub projects on Alibaba Cloud Stack**, and to **centrally manage Topic resources under those projects**, focusing specifically on core data channel initialization scenarios. It does *not* cover advanced features such as Subscriptions or Kafka Consumer Groups.

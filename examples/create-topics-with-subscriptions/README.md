@@ -1,4 +1,3 @@
-=====  
 # Alibaba Cloud DataHub Topic and Subscription Terraform Module  
 
 This module enables rapid creation of **DataHub projects** and unified management of their associated **Topics and Subscriptions** on the Alibaba Cloud Stack platform, designed for streaming data ingestion and consumption scenarios.  

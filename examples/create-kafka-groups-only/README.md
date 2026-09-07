@@ -1,4 +1,3 @@
-=====
 # Alibaba Cloud DataHub Terraform Main Module (Kafka Consumer Group Management)
 
 This module is designed to **create and manage Kafka consumer groups (Kafka Groups)** within an *existing* Alibaba Cloud DataHub project on the Alibaba Cloud Stack platform. It supports batch definition, flexible binding to topic lists, and outputs standardized resource identifiers.

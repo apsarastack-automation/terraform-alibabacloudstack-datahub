@@ -1,4 +1,3 @@
-=====
 # Alibaba Cloud DataHub Project (Creation-Only) Terraform Module
 
 This module is designed to **create or reuse a DataHub project only** on Alibaba Cloud Stack. It does **not manage sub-resources** such as Topics, Subscriptions, or Kafka consumer groups, making it suitable for scenarios where the project resource requires independent lifecycle management.

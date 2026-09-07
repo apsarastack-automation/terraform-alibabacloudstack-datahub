@@ -1,4 +1,3 @@
-=====
 # Alibaba Cloud DataHub Terraform Module
 
 This module enables unified management of **DataHub projects, topics, subscriptions, and Kafka consumer groups** on Alibaba Cloud Stack, supporting flexible reuse of existing resources or creation of entirely new resource stacks.

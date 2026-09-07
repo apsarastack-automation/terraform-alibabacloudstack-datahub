@@ -1,4 +1,3 @@
-=====  
 # Alibaba Cloud DataHub Terraform Root Module (Full Project Management)
 
 This root module orchestrates and deploys a **complete DataHub project stack** on Alibaba Cloud Stack, enabling unified creation and management of projects, topics, subscriptions, and Kafka consumer groups. It encapsulates calls to the `../../modules/datahub` submodule, offering a clean, reusable top-level interface with production-ready default configurations preconfigured.
