@@ -3,7 +3,7 @@
 
 locals {
   create_project = var.project_id == "" ? 1 : 0
-  project_name   = var.project_name != "" ? var.project_name : try(alibabacloudstack_datahub_project.default[0].name, "")
+  project_name   = var.project_name != "" ? var.project_name : (var.project_id != "" ? var.project_id : try(alibabacloudstack_datahub_project.default[0].name, ""))
 }
 
 # DataHub Project
